@@ -21,6 +21,7 @@ ENV_VARS = {
     "codex": "CODEX_HOME",           # replaces ~/.codex
     "dsh": "DSH_HOME",               # replaces ~/.dsh
     "omp": "OMP_SESSION_DIR",        # asi convention; omp CLI also has --session-dir
+    "cursor-agent": "CURSOR_CONFIG_DIR",  # replaces ~/.cursor (chats/ lives under it)
     "qoder": "QODER_CONFIG_DIR",     # unverified: Qoder CLI is not installed on this machine
 }
 
@@ -30,6 +31,7 @@ DEFAULT_ROOTS = {
     "dsh": os.path.join(HOME, ".dsh", "sessions"),
     "omp": os.path.join(HOME, ".omp", "agent", "sessions"),
     "qoder": os.path.join(HOME, ".qoder", "projects"),
+    "cursor-agent": os.path.join(HOME, ".cursor", "chats"),
 }
 
 TOOL_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -47,6 +49,8 @@ def _env_root(target, value):
         return os.path.join(value, "sessions")
     if target == "qoder":
         return os.path.join(value, "projects")
+    if target == "cursor-agent":
+        return os.path.join(value, "chats")
     return value
 
 

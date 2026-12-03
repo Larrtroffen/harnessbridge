@@ -116,7 +116,7 @@ fixture-verified 格式覆盖（外部 fixture/样例，批 6）  ████�
 | 真实会话覆盖（REAL） | 19 | 21 | 22/40 | +3 | REAL-LOCAL（gemini）/ COLLECTED-SPARSE（claude-desktop）/ REAL（continue，批 6）**计入**；FIXTURE/CONSTRUCTED/构造不计 |
 | **fixture-verified 格式覆盖（批 6 新增）** | — | — | **35/40** | 批 6 | 外部/上游 fixture 可升 FIXTURE；CONSTRUCTED 不计；REAL-EXAMPLE 单列；REAL 仍 22/40 |
 | 分层账本累计 | 37 | 54（超 40 上限→停用） | — | +17 | 批 5+5.1 +17（含构造/稀疏）；**该口径不再作为 X/40 进度** |
-| adapter 注册（代码）reader/writer | 19/18（批 4） | 42/32 | — | — | reader 含批 5 新 source；writer 以 NATIVE_TARGETS 为准 |
+| adapter 注册（代码）reader/writer | 19/18（批 4） | 43/33 | — | — | reader 含批 5 新 source；writer 以 NATIVE_TARGETS 为准 |
 | FIXTURE 级 partial（有损但通过） | — | fx | — | — | partial 不计 fail，也不当完全 pass；lossy 已在行内声明 |
 | 距 30-40 目标（去重口径） | 差 13 | 差 0（40/40） | — | — | 目标达成：40/40（若剔除 catalog 外框架 mini-swe-agent → 39/40，仍在 30-40 区间） |
 

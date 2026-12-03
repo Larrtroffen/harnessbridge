@@ -6,7 +6,7 @@ HarnessBridge 刻意分开报告三个容易混淆的数字：
 |---|---|---|
 | **协议覆盖** | **40 / 40** | 有 adapter 且至少有 FIXTURE / CONSTRUCTED / REAL-LOCAL 证据的去重 Harness 格式数（项目最初 30–40 的目标） |
 | **真实会话覆盖** | **21 / 40** | 用真实（或采集）会话验证过的格式：NATIVE 5 + COLLECTED 14 + REAL-LOCAL 1 + COLLECTED-SPARSE 1。FIXTURE/CONSTRUCTED **不计入** |
-| **当前产物** | **35 个导入来源 / 31 个写出目标** | 当前 `asi` CLI 暴露的范围（以 `asi --help` 枚举为准） |
+| **当前产物** | **36 个导入来源 / 32 个写出目标** | 当前 `asi` CLI 暴露的范围（以 `asi --help` 枚举为准） |
 
 权威、可自动生成校验的数字见[覆盖账本](coverage-ledger.md)；逐批证据见[互转协议](atif-interop-protocol.md)与 `docs/usage.md` §8–§15。账本可用 `tools/coverage-report.py --check` 校验。
 
@@ -25,6 +25,7 @@ HarnessBridge 刻意分开报告三个容易混淆的数字：
 | **Qoder** | `~/.qoder/projects`（`QODER_CONFIG_DIR`） | 🧪 实验性 | 重启 Qoder |
 | **Pi** | `~/.pi/agent/sessions`（`PI_HOME`） | 🧪 实验性 | 重启 Pi |
 | **Gemini CLI** | `~/.gemini/tmp`（`GEMINI_HOME`） | 🧪 实验性 | 重启 Gemini CLI；`/resume` |
+| **Cursor Agent CLI** | `~/.cursor/chats`（`CURSOR_CONFIG_DIR`） | 🧪 实验性 | 在会话原 cwd 下运行 `agent --resume <id>`（或在 `agent ls` 中选择） |
 | **Goose** | SQLite（`GOOSE_PATH_ROOT`） | 📦 仅导出 | 用 `--mode export` |
 
 「实验性」意味着：writer 基于我们对原生布局的最佳理解，并通过读回产物做校验，但厂商可能改变格式/索引，目标工具也可能需要重启或重建索引。请按 best-effort 使用，并保留备份。
@@ -55,7 +56,7 @@ HarnessBridge 刻意分开报告三个容易混淆的数字：
 
 **原生本地 reader（真实本机 store）：** Claude Code、Codex、OMP、Qoder、DeepSeek Harness。
 
-**真实本机 writer：** Gemini CLI、Pi。
+**真实本机 writer：** Gemini CLI、Pi、Cursor Agent CLI（`cursor-agent`：写入的会话可在 `agent --resume` 2026.12.02 中打开；也可作为导入来源）。
 
 **采集 / OSS 组：** OpenHands、Gemini CLI、Codex、Claude Code，以及 `samples/batch2/` 中的其他 `traj-session/1` 标签（见 `docs/batch2-samples.md`）。
 
@@ -77,7 +78,8 @@ HarnessBridge 刻意分开报告三个容易混淆的数字：
 - **DSH move** 改名的对象是主文件 `session.v4.jsonl.zstd`；会话目录与 journal 记录会作为恢复证据保留。
 - **目录/多文件型源会话**报告 `source_move_status: "unsupported"`，源完全不动。
 - **move 依赖已知源文件路径。** 路径与计数来自 Harness reader；无法读取的异常 store 会被跳过，而不是猜测。
-- **实验性目标**（Codex/Qoder/Pi/Gemini）可能需要目标侧重启、重建索引，且行为可能随 Harness 版本变化。
+- **Cursor Agent CLI（`cursor-agent`）** 会把导入的每个工具调用存为通用 MCP 式步骤，CLI 中旧调用以通用样式显示；模型上下文保留完整的调用/结果配对。已验证可加载；在转换后的会话中继续新一轮模型回复尚未有测试覆盖。
+- **实验性目标**（Codex/Qoder/Pi/Gemini/Cursor Agent CLI）可能需要目标侧重启、重建索引，且行为可能随 Harness 版本变化。
 - **覆盖**是显式选择（`--overwrite`），会先把旧目标备份为 `*.asi-backup-<timestamp>`；默认跳过。
 - **并发写**同一目标会话没有互斥锁；请避免同时向同一目标 store 跑两个迁移。
 

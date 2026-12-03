@@ -3,7 +3,7 @@
 __version__ = "0.1.0"
 
 SOURCES = ("claude", "codex", "dsh", "omp", "oss", "qoder",
-           "copilot", "gemini", "aider", "cursor", "qwen", "pi",
+           "copilot", "gemini", "aider", "cursor", "cursor-agent", "qwen", "pi",
            "openclaw", "kimi", "grok", "droid", "antigravity",
            "hermes", "devin", "opencode",
            "goose", "continue", "junie", "kiro", "crush", "cline", "roo",

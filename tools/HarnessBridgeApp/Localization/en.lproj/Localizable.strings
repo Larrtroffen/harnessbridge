@@ -557,6 +557,12 @@
 
 "Gemini CLI 会话（JSONL patch 流）；写入为实验性能力；未发现会话" = "Gemini CLI sessions (JSONL patch stream); writing is experimental; no sessions found";
 
+"在会话原 cwd 下运行 `agent --resume <id>`（或 `agent ls`）可见（实验性）" = "Run `agent --resume <id>` (or `agent ls`) from the session's original cwd (experimental)";
+
+"Cursor Agent CLI 的 SQLite 会话库（store.db + meta.json）；写入为实验性能力" = "Cursor Agent CLI SQLite session store (store.db + meta.json); writing is experimental";
+
+"Cursor Agent CLI 的 SQLite 会话库（store.db + meta.json）；写入为实验性能力；未发现会话" = "Cursor Agent CLI SQLite session store (store.db + meta.json); writing is experimental; no sessions found";
+
 "Goose 会话库为 SQLite，本工具仅支持导出" = "Goose session library is SQLite; this tool supports export only";
 
 "Goose SQLite 会话；只读导出（不支持写入）" = "Goose SQLite sessions; read-only export (writing not supported)";

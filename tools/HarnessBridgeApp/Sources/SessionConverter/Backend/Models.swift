@@ -326,7 +326,7 @@ enum SourceGroups {
         "qoder": "Qoder", "dsh": "DSH (DeepSeek Harness)",
         "oss": "OSS 采集轨迹（traj-session/1）",
         "copilot": "GitHub Copilot CLI", "gemini": "Gemini CLI", "aider": "Aider",
-        "cursor": "Cursor CLI", "qwen": "Qwen Code", "pi": "Pi",
+        "cursor": "Cursor CLI", "cursor-agent": "Cursor Agent CLI", "qwen": "Qwen Code", "pi": "Pi",
         "openclaw": "OpenClaw", "kimi": "Kimi Code", "grok": "Grok Build",
         "droid": "Factory Droid", "antigravity": "Google Antigravity",
         "hermes": "Hermes", "devin": "Devin CLI", "opencode": "OpenCode",
@@ -339,7 +339,7 @@ enum SourceGroups {
 
     static func group(for source: String) -> String {
         let b1: Set<String> = ["claude", "codex", "omp", "qoder", "dsh"]
-        let b3: Set<String> = ["copilot", "gemini", "aider", "cursor", "qwen", "pi"]
+        let b3: Set<String> = ["copilot", "gemini", "aider", "cursor", "cursor-agent", "qwen", "pi"]
         let b4: Set<String> = ["openclaw", "kimi", "grok", "droid", "antigravity", "hermes", "devin", "opencode"]
         if b1.contains(source) { return order[0] }
         if source == "oss" { return order[1] }
