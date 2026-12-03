@@ -557,6 +557,12 @@
 
 "Gemini CLI 会话（JSONL patch 流）；写入为实验性能力；未发现会话" = "Gemini CLI 会话（JSONL patch 流）；写入为实验性能力；未发现会话";
 
+"在会话原 cwd 下运行 `agent --resume <id>`（或 `agent ls`）可见（实验性）" = "在会话原 cwd 下运行 `agent --resume <id>`（或 `agent ls`）可见（实验性）";
+
+"Cursor Agent CLI 的 SQLite 会话库（store.db + meta.json）；写入为实验性能力" = "Cursor Agent CLI 的 SQLite 会话库（store.db + meta.json）；写入为实验性能力";
+
+"Cursor Agent CLI 的 SQLite 会话库（store.db + meta.json）；写入为实验性能力；未发现会话" = "Cursor Agent CLI 的 SQLite 会话库（store.db + meta.json）；写入为实验性能力；未发现会话";
+
 "Goose 会话库为 SQLite，本工具仅支持导出" = "Goose 会话库为 SQLite，本工具仅支持导出";
 
 "Goose SQLite 会话；只读导出（不支持写入）" = "Goose SQLite 会话；只读导出（不支持写入）";

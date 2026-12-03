@@ -12,6 +12,7 @@ import glob
 import json
 import os
 import shutil
+import sqlite3
 import time
 
 from . import atif, dsh
@@ -101,6 +102,17 @@ HARNESSES = [
         "capabilities": {"export": True, "install": True, "install_experimental": True,
                          "preview": True},
         "notes": "Pi 树状会话；写入为实验性能力",
+    },
+    {
+        "id": "cursor-agent", "display_name": "Cursor Agent CLI", "family": "cursor",
+        "root": lambda: _cursor_chats_root(),
+        "install_root": lambda: _cursor_chats_root(),
+        "install_supported": True, "install_experimental": True,
+        "how_to_see": "在会话原 cwd 下运行 `agent --resume <id>`（或 `agent ls`）可见（实验性）",
+        "session_dir_hint": "chats/<md5(cwd)>/<agent-id>/store.db",
+        "capabilities": {"export": True, "install": True, "install_experimental": True,
+                         "preview": False},
+        "notes": "Cursor Agent CLI 的 SQLite 会话库（store.db + meta.json）；写入为实验性能力",
     },
     {
         "id": "gemini", "display_name": "Gemini CLI", "family": "google",
@@ -356,6 +368,9 @@ def _fast_scan(source, root):
                     count += 1
                     files.extend(hits)
         return count, _max_mtime(files)
+    if source == "cursor-agent":
+        files = glob.glob(os.path.join(root, "*", "*", "store.db"))
+        return len(files), _max_mtime(files)
     if source == "gemini":
         files = glob.glob(os.path.join(root, "*", "chats", "session-*.json*"))
         files = [f for f in files if os.path.isfile(f)]
@@ -589,6 +604,11 @@ def source_root(source):
     return spec["root"]()
 
 
+def _cursor_chats_root():
+    from .writers import cursor_agent
+    return cursor_agent.chats_root()
+
+
 def install_supported(target):
     spec = _spec(target)
     return bool(spec and spec.get("install_supported"))
@@ -657,6 +677,9 @@ def predict_install_path(target, ir, sid, target_cwd=None, dsh_home=None, fallba
         dt = _dt.datetime.fromtimestamp(created / 1000.0, tz=_dt.timezone.utc)
         stamp = dt.strftime("%Y-%m-%dT%H-%M-%S-%f")[:-3] + "Z" if created else "1970-01-01T00-00-00-000Z"
         return os.path.join(root, "sessions", _w._slug(cwd), "%s_%s.jsonl" % (stamp, uid))
+    if target == "cursor-agent":
+        from .writers import cursor_agent as _w
+        return os.path.join(root, _w.workspace_hash(cwd or os.getcwd()), _w.agent_id_for(sid))
     if target == "gemini":
         import hashlib
         from .writers import native_batch3 as _w
@@ -727,17 +750,25 @@ def _install_one(target, ir, sid, *, target_cwd=None, dsh_home=None, fallback_cw
             created = True
             verified = False
             method = "reader read-back"
-            try:
-                back = get_reader(target).load_session(path=path)
-                events = (back.get("stats") or {}).get("events") or len(back.get("events") or [])
-                verified = bool(events)
-            except (OSError, ValueError, RuntimeError):
+            if target == "cursor-agent":  # a chat dir (store.db + meta.json), not one text file
+                from .writers import cursor_agent as _ca
+                method = "store.db read-back"
                 try:
-                    with open(path, "r", encoding="utf-8", errors="replace") as f:
-                        verified = bool(f.readline().strip())
-                except OSError:
+                    verified = _ca.verify(path)["ok"]
+                except (OSError, ValueError, KeyError, TypeError, sqlite3.Error):
                     verified = False
-                method = "file-level"
+            else:
+                try:
+                    back = get_reader(target).load_session(path=path)
+                    events = (back.get("stats") or {}).get("events") or len(back.get("events") or [])
+                    verified = bool(events)
+                except (OSError, ValueError, RuntimeError):
+                    try:
+                        with open(path, "r", encoding="utf-8", errors="replace") as f:
+                            verified = bool(f.readline().strip())
+                    except OSError:
+                        verified = False
+                    method = "file-level"
             rec["verify"] = {"ok": verified, "checked": 1, "failed": 0 if verified else 1,
                              "method": method}
             rec["verified"] = verified
@@ -747,6 +778,8 @@ def _install_one(target, ir, sid, *, target_cwd=None, dsh_home=None, fallback_cw
             try:
                 if os.path.isfile(path):
                     os.unlink(path)
+                elif os.path.isdir(path) and target == "cursor-agent":
+                    shutil.rmtree(path)
                 _cleanup_empty_dirs(path, stop=store_root)
             except OSError:
                 pass

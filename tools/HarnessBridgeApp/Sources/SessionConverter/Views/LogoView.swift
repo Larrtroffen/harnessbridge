@@ -74,7 +74,7 @@ final class HarnessLogoStore: @unchecked Sendable {
         "vib(e)": "vibe", "vib": "vibe",
         "mini-swe": "mini-swe-agent",
         "github-copilot": "copilot", "copilot-cli": "copilot",
-        "gemini-cli": "gemini", "cursor-cli": "cursor", "qwen-code": "qwen",
+        "gemini-cli": "gemini", "cursor-cli": "cursor", "cursor-agent": "cursor", "qwen-code": "qwen",
         "roo-code": "roo", "codebuff-ai": "codebuff",
     ]
 

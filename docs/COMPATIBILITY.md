@@ -6,7 +6,7 @@ HarnessBridge deliberately separates three numbers that are easy to confuse:
 |---|---|---|
 | **Protocol coverage** | **40 / 40** | Distinct harness formats with an adapter and at least FIXTURE / CONSTRUCTED / REAL-LOCAL evidence (the project's original 30–40 target) |
 | **Real-conversation coverage** | **21 / 40** | Formats validated with real (or collected) conversations: NATIVE 5 + COLLECTED 14 + REAL-LOCAL 1 + COLLECTED-SPARSE 1. FIXTURE/CONSTRUCTED do **not** count here |
-| **Shipped surfaces** | **35 import sources / 31 writer targets** | What the current `asi` CLI exposes (`asi --help` lists the exact enum values) |
+| **Shipped surfaces** | **36 import sources / 32 writer targets** | What the current `asi` CLI exposes (`asi --help` lists the exact enum values) |
 
 The authoritative, generated numbers live in [the coverage ledger](coverage-ledger.md); per-batch evidence is in [the interop protocol](atif-interop-protocol.md) and `docs/usage.md` §8–§15. The ledger is machine-checked (`tools/coverage-report.py --check`).
 
@@ -25,6 +25,7 @@ Direct install writes into a harness's own local session store. Support level is
 | **Qoder** | `~/.qoder/projects` (`QODER_CONFIG_DIR`) | 🧪 Experimental | Restart Qoder |
 | **Pi** | `~/.pi/agent/sessions` (`PI_HOME`) | 🧪 Experimental | Restart Pi |
 | **Gemini CLI** | `~/.gemini/tmp` (`GEMINI_HOME`) | 🧪 Experimental | Restart Gemini CLI; `/resume` |
+| **Cursor Agent CLI** | `~/.cursor/chats` (`CURSOR_CONFIG_DIR`) | 🧪 Experimental | From the session's cwd: `agent --resume <id>` (or pick it in `agent ls`) |
 | **Goose** | SQLite (`GOOSE_PATH_ROOT`) | 📦 Export-only | Use `--mode export` |
 
 Experimental means: the writer follows our best understanding of the native layout and is verified by reading the artifact back, but the vendor may change formats/indexes and the target tool may require a restart or index rebuild. Treat it as best-effort, and keep a backup.
@@ -55,7 +56,7 @@ Per-batch summary (from the ledger):
 
 **Native local readers (real local store):** Claude Code, Codex, OMP, Qoder, DeepSeek Harness.
 
-**Real-local writers:** Gemini CLI, Pi.
+**Real-local writers:** Gemini CLI, Pi, Cursor Agent CLI (`cursor-agent`: written chats open in `agent --resume` 2026.12.02; also readable as a source).
 
 **Collected / OSS-captured (group):** OpenHands, Gemini CLI, Codex, Claude Code, and other `traj-session/1` labels in `samples/batch2/` (see `docs/batch2-samples.md`).
 
@@ -77,7 +78,8 @@ This list is a summary, not the canonical count. The canonical per-harness evide
 - **DSH move** renames the main `session.v4.jsonl.zstd`; the session directory and journal entry are kept as recovery evidence.
 - **Directory / multi-file source sessions** are reported `source_move_status: "unsupported"` and left completely untouched.
 - **Move depends on knowing the source file path.** Counts and paths come from the harness reader; exotic stores may be unreadable and are skipped rather than guessed.
-- **Experimental targets** (Codex/Qoder/Pi/Gemini) may require a target-side restart, index rebuild or may change behaviour between harness versions.
+- **Cursor Agent CLI (`cursor-agent`)** stores every imported tool call as a generic MCP-style step, so old calls render generically in the CLI; the model context keeps the full call/result pairs. Loading is verified; continuing a converted chat with a new model turn is not yet covered by tests.
+- **Experimental targets** (Codex/Qoder/Pi/Gemini/Cursor Agent CLI) may require a target-side restart, index rebuild or may change behaviour between harness versions.
 - **Overwrites** are opt-in (`--overwrite`) and back up the previous target as `*.asi-backup-<timestamp>`; the default is skip.
 - **Concurrent writers** to the same target session are not locked against each other; avoid running two migrations into the same target store simultaneously.
 

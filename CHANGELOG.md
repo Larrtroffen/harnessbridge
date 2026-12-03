@@ -1,3 +1,13 @@
+## [Unreleased]
+
+### Cursor Agent CLI target / Cursor Agent CLI 目标
+- New `cursor-agent` writer: installs sessions into `~/.cursor/chats/<md5(cwd)>/<agentId>/` (`store.db` + `meta.json`, `CURSOR_CONFIG_DIR` override) so they resume with `agent --resume <id>`; experimental.
+- New `cursor-agent` reader, so Cursor Agent CLI chats can also be a migration source.
+- Install verifies the written store (blob hashes, root and references) and rolls back the chat directory on failure.
+- Claude Code reader keeps thinking-block signatures.
+- App: Cursor Agent CLI name, group, logo alias and en/zh-Hans hint strings.
+- Added `tests/test_cursor_agent.py`; coverage ledger regenerated (reader/writer registrations 43/33); protocol/real coverage numbers unchanged.
+
 ## [v1.7.1] — 2026-11-01
 
 ### DSH workspace preservation / DSH 工作区归属修复

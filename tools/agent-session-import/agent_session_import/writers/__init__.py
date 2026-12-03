@@ -26,6 +26,7 @@ from . import droid as _droid
 from . import claude as _claude
 from . import copilot as _copilot
 from . import cursor as _cursor
+from . import cursor_agent as _cursor_agent
 from . import gemini as _gemini
 from . import codex as _codex
 from . import dsh as _dsh
@@ -47,7 +48,7 @@ from . import roo as _roo
 from . import vibe as _vibe
 
 NATIVE_TARGETS = ("dsh", "codex", "qoder", "omp", "claude",
-                 "copilot", "gemini", "aider", "cursor", "qwen", "pi",
+                 "copilot", "gemini", "aider", "cursor", "cursor-agent", "qwen", "pi",
                  "openclaw", "kimi", "grok", "droid",
                  "hermes", "devin", "opencode",
                  "goose", "continue", "junie", "kiro", "crush", "cline", "roo",
@@ -60,6 +61,7 @@ WRITERS = {
     "gemini": _gemini,
     "aider": _aider,
     "cursor": _cursor,
+    "cursor-agent": _cursor_agent,
     "qwen": _qwen,
     "pi": _pi,
     "openclaw": _openclaw,

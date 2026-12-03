@@ -3,14 +3,14 @@ from . import (aider, antigravity, cherry_studio, claude, claude_desktop, codebu
                 fx, mini_swe_agent,
                 iflow,
                 kilo_code,
-                crush, cursor, devin, droid, dsh, gemini, goose, grok, hermes, junie,
+                crush, cursor, cursor_agent, devin, droid, dsh, gemini, goose, grok, hermes, junie,
                 kiro, kimi, omp, openclaw, opencode, openhands, oss_traj, opencraw, pi,
                 qoder, qwen, roo, trae, vibe, windsurf, workbuddy, zcode, zed)
 
 READERS = {"claude": claude, "codex": codex, "dsh": dsh, "omp": omp,
            "oss": oss_traj, "qoder": qoder,
            "copilot": copilot, "gemini": gemini, "aider": aider,
-           "cursor": cursor, "qwen": qwen, "pi": pi,
+           "cursor": cursor, "cursor-agent": cursor_agent, "qwen": qwen, "pi": pi,
            "openclaw": openclaw, "kimi": kimi, "grok": grok, "droid": droid,
            "antigravity": antigravity, "hermes": hermes, "devin": devin,
            "opencode": opencode,

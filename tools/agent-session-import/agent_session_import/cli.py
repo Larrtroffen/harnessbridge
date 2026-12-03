@@ -777,7 +777,7 @@ def build_parser():
     cp = sub.add_parser("convert", help="convert sessions to DSH JSONL / ATIF (never touches ~/.dsh)")
     add_common(cp)
     cp.add_argument("--to", choices=["dsh", "atif", "ir", "claude", "codex", "qoder", "omp",
-                                     "copilot", "gemini", "aider", "cursor", "qwen", "pi",
+                                     "copilot", "gemini", "aider", "cursor", "cursor-agent", "qwen", "pi",
                                      "openclaw", "kimi", "grok", "droid",
                                      "hermes", "devin", "opencode",
                                      "goose", "continue", "junie", "kiro", "crush",

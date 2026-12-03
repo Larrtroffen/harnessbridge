@@ -225,7 +225,10 @@ def load_session(root=None, session=None, path=None, keep_system=False, **kwargs
                 if bt == "thinking":
                     txt = b.get("thinking") or ""
                     if isinstance(txt, str) and txt.strip():
-                        g["blocks"].append({"type": "reasoning", "text": txt})
+                        rb = {"type": "reasoning", "text": txt}
+                        if b.get("signature"):
+                            rb["signature"] = b["signature"]  # lets targets replay thinking
+                        g["blocks"].append(rb)
                 elif bt == "text":
                     txt = b.get("text")
                     if isinstance(txt, str) and txt.strip():

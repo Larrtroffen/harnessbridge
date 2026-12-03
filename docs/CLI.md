@@ -32,6 +32,7 @@ Every store root is environment-overridable — this is how the test suite avoid
 | `QODER_CONFIG_DIR` | Qoder | `~/.qoder` |
 | `PI_HOME` | Pi | `~/.pi` |
 | `GEMINI_HOME` | Gemini CLI | `~/.gemini` |
+| `CURSOR_CONFIG_DIR` | Cursor Agent CLI (`cursor-agent`) | `~/.cursor` (chats in `chats/`) |
 | `GOOSE_PATH_ROOT` | Goose | `~/.local/share/goose` |
 
 ## Command map
